@@ -98,5 +98,8 @@ Report a false positive or a missing marker with the issue forms. The
 
 ## License
 
-GPL-3.0. See `LICENSE`. An imported entry has the license of its source, in
+GPL-3.0-or-later. You can redistribute the lists and modify them under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. See `LICENSE`. An imported entry has the license of its source, in
 `markers/LICENSES/`.
