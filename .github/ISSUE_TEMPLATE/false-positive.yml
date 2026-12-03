@@ -1,0 +1,22 @@
+name: False positive
+description: A marker matches text that reads fine.
+labels: [false positive]
+body:
+  - type: input
+    id: family
+    attributes:
+      label: Family and language
+      placeholder: negative-parallelism [en]
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: The text that matched
+      description: The whole sentence, as it was written.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the text reads fine
