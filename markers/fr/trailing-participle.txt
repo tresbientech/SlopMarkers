@@ -3,9 +3,4 @@
 ! Block: true
 ! Match: Le cache a été ajouté, soulignant son importance.
 ! Clean: En soulignant la ligne, on voit l'erreur.
-! Homepage: https://github.com/tresbientech/SlopMarkers
-! License: https://github.com/tresbientech/SlopMarkers/blob/main/LICENSE
-! Issues: https://github.com/tresbientech/SlopMarkers/issues
-! Version: %version%
-! Last modified: %timestamp%
 /(?i),\s+(?:soulignant|reflétant|démontrant|illustrant|témoignant|marquant|consacrant|mettant\s+en\s+(?:évidence|lumière|avant))\b/

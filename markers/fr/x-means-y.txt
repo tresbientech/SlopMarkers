@@ -3,11 +3,6 @@
 ! Block: true
 ! Match: Un échec signifie un rechargement.
 ! Clean: Un échec cause un rechargement.
-! Homepage: https://github.com/tresbientech/SlopMarkers
-! License: https://github.com/tresbientech/SlopMarkers/blob/main/LICENSE
-! Issues: https://github.com/tresbientech/SlopMarkers/issues
-! Version: %version%
-! Last modified: %timestamp%
 signifie
 signifient
 veut dire

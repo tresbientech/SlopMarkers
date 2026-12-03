@@ -4,11 +4,6 @@
 ! Match: He is associated with the project.
 ! Clean: Account linked to Google.
 ! Clean: The association has three members.
-! Homepage: https://github.com/tresbientech/SlopMarkers
-! License: https://github.com/tresbientech/SlopMarkers/blob/main/LICENSE
-! Issues: https://github.com/tresbientech/SlopMarkers/issues
-! Version: %version%
-! Last modified: %timestamp%
 associated with
 in connection with
 in association with

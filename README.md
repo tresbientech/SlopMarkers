@@ -13,7 +13,6 @@ its hook and its checker.
 - `markers/LICENSES/<source>.txt`: the license text of each imported source.
 - `scripts/lint.py`: checks the syntax of the lists, with the standard library
   of Python only.
-- `scripts/build.sh`: writes the release tree of a version.
 
 ## The format
 
@@ -26,16 +25,12 @@ has one entry per line:
 ! Block: false
 ! Match: A robust cache.
 ! Clean: A stable cache.
-! Homepage: https://github.com/tresbientech/SlopMarkers
-! License: https://github.com/tresbientech/SlopMarkers/blob/main/LICENSE
-! Issues: https://github.com/tresbientech/SlopMarkers/issues
-! Version: %version%
-! Last modified: %timestamp%
-! Source: slopmarkers
 robust
 seamless*
 /(?i)\bdelve\b/
 @@robust statistics
+! Source: acme, MIT, https://example.org/acme/vocab.yml
+synergy
 ```
 
 - The keys of a family are `Family`, `Phrasing`, `Block`, `Match` and `Clean`.
@@ -47,18 +42,18 @@ seamless*
 - `Block` is `true` or `false`, and `false` is the default. Set `true` only
   when a corpus of text written by people measures at most 1 hit per 10,000
   words for the family. A tool may stop a text on a hit of such a family.
-- The keys of the release are `Homepage`, `License`, `Issues`, `Version` and
-  `Last modified`, once each. The release fills `%version%` and `%timestamp%`.
+- A release adds five lines after the keys of the family: `Homepage`,
+  `License`, `Issues`, `Version` and `Last modified`. The lists in this repo
+  have none of them.
 - A list has no `! Lang:` line, because its folder is its language. A tool that
   loads a list from another place sets its language itself.
 - A line that starts with `!` after the first entry is a comment, and so is a
   `!` line with another key. Blank lines are skipped.
-- A line `! Source: name, SPDX id, https URL of the rule file` credits the
-  entries after it, up to the next `! Source:` line. The id is `BSD-3-Clause`
-  or `MIT`, and the license text of the project is in
-  `markers/LICENSES/name.txt`. The line `! Source: slopmarkers` opens the
-  entries written for SlopMarkers itself. In a list with a `! Source:` line,
-  each entry comes after one.
+- The entries above the first `! Source:` line are written for SlopMarkers. A
+  line `! Source: name, SPDX id, https URL of the rule file` credits the
+  entries after it to another project, up to the next `! Source:` line. The id
+  is `BSD-3-Clause` or `MIT`, and the license text of the project is in
+  `markers/LICENSES/name.txt`.
 - A line between two slashes, such as `/(?i)\bfoo\b/`, is a Python regular
   expression. It gets no flag.
 - A reader normalizes the text and the entries before it matches: NFKC, `’` to

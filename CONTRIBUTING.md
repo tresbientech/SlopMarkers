@@ -30,12 +30,13 @@ language as the folder name. Write the `! Phrasing:` line in the language.
 
 ## Import entries from another project
 
-Open the imported entries with a line
+Put the imported entries after your own, and open them with a line
 `! Source: name, SPDX id, https URL of the rule file`. The SPDX id is `MIT` or
 `BSD-3-Clause`. Add the license text of the project as
 `markers/LICENSES/name.txt`.
 
 ## Release
 
-A maintainer pushes a date tag, such as `2026.12.03`. The workflow `Release`
-runs the checks, fills the header of each list and publishes the archive.
+A maintainer pushes a date tag, such as `2026.12.03`. The workflow `Lists`
+runs the checks, adds the release lines to the header of each list and
+publishes the archive.

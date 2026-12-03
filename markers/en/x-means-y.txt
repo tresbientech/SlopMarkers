@@ -4,10 +4,5 @@
 ! Match: A miss means a reload.
 ! Clean: Send it by means of a pipe.
 ! Clean: The flag was meant to be removed.
-! Homepage: https://github.com/tresbientech/SlopMarkers
-! License: https://github.com/tresbientech/SlopMarkers/blob/main/LICENSE
-! Issues: https://github.com/tresbientech/SlopMarkers/issues
-! Version: %version%
-! Last modified: %timestamp%
 /(?i)(?<!\bby )\bmeans\b/
 /(?i)\bmeant\b(?!\s+to\b)/

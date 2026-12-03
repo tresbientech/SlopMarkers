@@ -8,19 +8,15 @@ import re
 import sys
 
 MARKERS = pathlib.Path(__file__).resolve().parent.parent / "markers"
-# The keys of a family, then the keys of the release, with the placeholder that the release fills.
-FAMILY = ("Family", "Phrasing", "Block", "Match", "Clean")
-RELEASE = {"Homepage": None, "License": None, "Issues": None, "Version": "%version%", "Last modified": "%timestamp%"}
+KEYS = ("Family", "Phrasing", "Block", "Match", "Clean")
 SPDX_IDS = ("BSD-3-Clause", "MIT")
 
 
 def source_problems(line, where, folder):
-    """The problems of one `! Source:` line."""
+    """The problems of one `! Source: name, SPDX id, URL` line."""
     fields = [f.strip() for f in line.partition(":")[2].split(",")]
-    if fields == ["slopmarkers"]:
-        return []
     if len(fields) != 3:
-        return [f"{where}: a source is `slopmarkers` or `name, SPDX id, URL`"]
+        return [f"{where}: a source is `name, SPDX id, URL`"]
     name, spdx, url = fields
     problems = []
     if not re.fullmatch(r"[a-z0-9-]+", name):
@@ -36,23 +32,21 @@ def source_problems(line, where, folder):
 
 def problems(path, folder):
     """The problems of the list at path, in the folder of the lists."""
-    lines = [line.strip() for line in path.read_text(encoding="utf-8").splitlines()]
-    sourced = any(re.match(r"!\s*source\b", line, re.I) for line in lines)
-    found, counts, sections, opened, entered = [], {}, {}, None, False
-    for number, line in enumerate(lines, 1):
+    found, counts, sections, entered = [], {}, {}, False
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = line.strip()
         where = f"{path.relative_to(folder)} line {number}"
         key, _, value = line[1:].partition(":")
         key, value = key.strip(), value.strip()
         if re.match(r"!\s*source\b", line, re.I):
-            if not line.startswith("! Source:"):
+            if line.startswith("! Source:"):
+                sections[number] = 0
+                found += source_problems(line, where, folder)
+            else:
                 found.append(f"{where}: write a source line as `! Source: ...`")
-                continue
-            opened = number
-            sections[opened] = 0
-            found += source_problems(line, where, folder)
         elif line.startswith("!") and key == "Lang":
             found.append(f"{where}: a list has no Lang line, because its folder is its language")
-        elif line.startswith("!") and not entered and key in (*FAMILY, *RELEASE):
+        elif line.startswith("!") and not entered and key in KEYS:
             counts[key] = counts.get(key, 0) + 1
             if not value:
                 found.append(f"{where}: {key} is empty")
@@ -60,15 +54,10 @@ def problems(path, folder):
                 found.append(f"{where}: Family is {value!r}, and the file is {path.name}")
             elif key == "Block" and value not in ("true", "false"):
                 found.append(f"{where}: Block must be true or false")
-            elif RELEASE.get(key) and value != RELEASE[key]:
-                found.append(f"{where}: {key} must be {RELEASE[key]}")
         elif line and not line.startswith("!"):
             entered = True
-            if sourced and opened is None:
-                found.append(f"{where}: an entry comes before the first `! Source:` line")
-                break
-            if opened is not None:
-                sections[opened] += 1
+            if sections:
+                sections[max(sections)] += 1
             entry = line[2:].strip() if line.startswith("@@") else line
             if len(entry) > 1 and entry[0] == entry[-1] == "/":
                 try:
@@ -79,7 +68,7 @@ def problems(path, folder):
             elif not entry.strip("*"):
                 found.append(f"{where}: the entry matches the empty string")
     found += [f"{path.relative_to(folder)} line {number}: the section has no entry" for number, count in sections.items() if not count]
-    for key in (*FAMILY, *RELEASE):
+    for key in KEYS:
         many = key in ("Match", "Clean")
         if counts.get(key, 0) == 0 and key != "Block" or counts.get(key, 0) > 1 and not many:
             found.append(f"{path.relative_to(folder)}: {key} must appear {'one or more times' if many else 'once'} in the header")
