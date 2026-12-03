@@ -5,25 +5,28 @@
 1. Edit the list in `markers/<lang>/<family>.txt`.
 2. When an edit changes what the family hits, add a `! Match:` or a `! Clean:`
    line with a sentence that shows it.
-3. Run the checks: `scripts/check.sh`. It clones skinsuit at the head of `dev`,
-   puts the lists in place of its own copy and runs the tests, the static checks
-   and the corpus. It needs `git` and `python3`.
+3. Run the checks:
+
+   ```sh
+   python3 scripts/lint.py
+   python3 -m unittest discover -s tests
+   ```
+
 4. Send the pull request to `main`.
+
+The section [The format](README.md#the-format) of the README has the rules for
+each line.
 
 ## Add a family
 
 Copy the header of a list in the same folder, then set `Family`, `Phrasing`,
-`Match` and `Clean`. Keep `! Block: false` until the corpus of skinsuit
-measures at most 1 hit per 10,000 words for the family.
+`Match` and `Clean`. Keep `! Block: false` until a corpus of text written by
+people measures at most 1 hit per 10,000 words for the family.
 
 ## Add a language
 
-A language needs a stopword file and a corpus in skinsuit, and its lists here:
-
-1. Add the stopword file and the corpus files with a pull request to skinsuit.
-   The section "Add a language" of the skinsuit README has the steps.
-2. Write one list per family in `markers/<lang>/`, with the `! Phrasing:` line
-   in the language.
+Write one list per family in `markers/<lang>/`, with the ISO 639-1 code of the
+language as the folder name. Write the `! Phrasing:` line in the language.
 
 ## Import entries from another project
 

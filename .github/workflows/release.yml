@@ -6,31 +6,22 @@ on:
     tags: ['[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9]', '[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9][0-9].[0-9]*']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  # The checks run code of skinsuit, so this job has no write token.
-  check:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Run the checks of skinsuit on the lists
-        run: scripts/check.sh
-
   release:
-    needs: check
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Lint the lists
+        run: python3 scripts/lint.py
+
+      - name: Run the tests
+        run: python3 -m unittest discover -s tests
 
       - name: Publish the release
         env:
