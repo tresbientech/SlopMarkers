@@ -3,7 +3,12 @@
 ! Block: false
 ! Match: A frictionless, world-class setup that empowers teams.
 ! Clean: A setup that installs in one command.
-! Source: skinsuit
+! Homepage: https://github.com/tresbientech/SlopMarkers
+! License: https://github.com/tresbientech/SlopMarkers/blob/main/LICENSE
+! Issues: https://github.com/tresbientech/SlopMarkers/issues
+! Version: %version%
+! Last modified: %timestamp%
+! Source: slopmarkers
 game-changing
 game-changer
 game-changers

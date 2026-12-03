@@ -4,6 +4,11 @@
 ! Match: Un cache robuste.
 ! Match: Le chiffre témoigne des efforts.
 ! Clean: Un cache stable.
+! Homepage: https://github.com/tresbientech/SlopMarkers
+! License: https://github.com/tresbientech/SlopMarkers/blob/main/LICENSE
+! Issues: https://github.com/tresbientech/SlopMarkers/issues
+! Version: %version%
+! Last modified: %timestamp%
 primordial
 primordiale
 primordiales
