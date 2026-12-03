@@ -1,11 +1,10 @@
 # SlopMarkers
 
-SlopMarkers has word lists of the phrasing that marks text written by a
-language model, one list per family and language. The lists use the syntax of
-the filter lists of ad blockers: header lines that start with `!`, plain
-entries, `/regex/` lines and `@@` exceptions. Any tool can read them with the
-rules below. [skinsuit](https://github.com/tresbientech/skinsuit) reads them in
-its hook and in its checker.
+Lists of phrases from AI slop, one per family and language.
+The lists use the syntax of adblock lists (`!` headers, plain entries, `/regex/`
+lines and `@@` exceptions), so any tool can reuse them.
+[skinsuit](https://github.com/tresbientech/skinsuit) uses them to flag slop in
+its hook and its checker.
 
 ## Layout
 
