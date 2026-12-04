@@ -27,7 +27,32 @@ class LintTest(unittest.TestCase):
             path.write_text(header + body, encoding="utf-8")
             if license_name:
                 (folder / "LICENSES" / f"{license_name}.txt").write_text("license", encoding="utf-8")
-            return lint.problems(path, folder)
+            return lint.problems(path, folder)[0]
+
+    def groups(self, *lists):
+        """The problems between lists, each one a path, a group and a group phrasing."""
+        headers = []
+        for where, group, phrasing in lists:
+            where = pathlib.PurePosixPath(where)
+            headers.append((where, {"Family": where.stem, "Group": group, "Group phrasing": phrasing}))
+        return lint.group_problems(headers)
+
+    def test_two_phrasings_of_a_group_in_a_language_fail(self):
+        problems = self.groups(("en/a.txt", "vague-claims", "Name it."), ("en/b.txt", "vague-claims", "Say it."))
+        self.assertEqual(problems, ["en/b.txt: Group phrasing differs from en/a.txt"])
+
+    def test_one_phrasing_of_a_group_in_a_language_passes(self):
+        self.assertEqual(self.groups(("en/a.txt", "vague-claims", "Name it."), ("en/b.txt", "vague-claims", "Name it.")), [])
+
+    def test_a_group_has_one_phrasing_per_language(self):
+        self.assertEqual(self.groups(("en/a.txt", "vague-claims", "Name it."), ("fr/b.txt", "vague-claims", "Nomme-le.")), [])
+
+    def test_a_family_with_two_groups_fails(self):
+        problems = self.groups(("en/x.txt", "vague-claims", "Name it."), ("fr/x.txt", "tail-comment", "Coupe."))
+        self.assertEqual(problems, ["fr/x.txt: Group is 'tail-comment', and en/x.txt has 'vague-claims'"])
+
+    def test_a_list_without_a_group_is_left_to_its_own_problems(self):
+        self.assertEqual(lint.group_problems([(pathlib.PurePosixPath("en/a.txt"), {"Family": "a", "Group phrasing": ""})]), [])
 
     def test_a_full_header_passes(self):
         self.assertEqual(self.lint("! Block: true\nfoo\n/(?i)\\bbar\\b/\n@@foo bar\n"), [])

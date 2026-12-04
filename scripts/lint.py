@@ -33,8 +33,8 @@ def source_problems(line, where, folder):
 
 
 def problems(path, folder):
-    """The problems of the list at path, in the folder of the lists."""
-    found, counts, sections, entered = [], {}, {}, False
+    """The problems of the list at path, in the folder of the lists, and the first value of each key of its header."""
+    found, counts, header, sections, entered = [], {}, {}, {}, False
     for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = line.strip()
         where = f"{path.relative_to(folder)} line {number}"
@@ -50,6 +50,7 @@ def problems(path, folder):
             found.append(f"{where}: a list has no Lang line, because its folder is its language")
         elif line.startswith("!") and not entered and key in KEYS:
             counts[key] = counts.get(key, 0) + 1
+            header.setdefault(key, value)
             if not value:
                 found.append(f"{where}: {key} is empty")
             elif key == "Family" and value != path.stem:
@@ -76,12 +77,36 @@ def problems(path, folder):
         many = key in ("Match", "Clean")
         if counts.get(key, 0) == 0 and key != "Block" or counts.get(key, 0) > 1 and not many:
             found.append(f"{path.relative_to(folder)}: {key} must appear {'one or more times' if many else 'once'} in the header")
+    return found, header
+
+
+def group_problems(headers):
+    """The problems between lists: a group has one phrasing per language, and a family has one group.
+
+    headers has one pair per list: its path from the folder of the lists, and the header that problems() returns."""
+    found, phrasings, groups = [], {}, {}
+    for where, header in headers:
+        # A contributor writes a list, so a key can be missing or empty. problems() reports that list.
+        if not all(header.get(key) for key in ("Family", "Group", "Group phrasing")):
+            continue
+        group, phrasing = header["Group"], header["Group phrasing"]
+        first, sentence = phrasings.setdefault((where.parts[0], group), (where, phrasing))
+        if sentence != phrasing:
+            found.append(f"{where}: Group phrasing differs from {first}")
+        first, other = groups.setdefault(header["Family"], (where, group))
+        if other != group:
+            found.append(f"{where}: Group is {group!r}, and {first} has {other!r}")
     return found
 
 
 def main():
     lists = [path for folder in sorted(MARKERS.iterdir()) if folder.name != "LICENSES" for path in sorted(folder.glob("*.txt"))]
-    found = [problem for path in lists for problem in problems(path, MARKERS)]
+    found, headers = [], []
+    for path in lists:
+        list_problems, header = problems(path, MARKERS)
+        found += list_problems
+        headers.append((path.relative_to(MARKERS), header))
+    found += group_problems(headers)
     print("\n".join(found) or f"{len(lists)} lists pass")
     return 1 if found else 0
 
