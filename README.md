@@ -1,3 +1,5 @@
+<img src=".github/icon.png" alt="" width="128">
+
 # SlopMarkers
 
 The SlopMarkers lists are sets of rules that flag the writing biais of LLM-generated text. 
