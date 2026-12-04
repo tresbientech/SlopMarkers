@@ -86,14 +86,14 @@ def group_problems(headers):
     headers has one pair per list: its path from the folder of the lists, and the header that problems() returns."""
     found, phrasings, groups = [], {}, {}
     for where, header in headers:
-        # A contributor writes a list, so a key can be missing or empty. problems() reports that list.
-        if not all(header.get(key) for key in ("Family", "Group", "Group phrasing")):
+        # A contributor writes a list, so its group can be missing, empty or unknown. problems() reports that list.
+        group, phrasing = header.get("Group"), header.get("Group phrasing")
+        if group not in GROUPS or not phrasing:
             continue
-        group, phrasing = header["Group"], header["Group phrasing"]
         first, sentence = phrasings.setdefault((where.parts[0], group), (where, phrasing))
         if sentence != phrasing:
             found.append(f"{where}: Group phrasing differs from {first}")
-        first, other = groups.setdefault(header["Family"], (where, group))
+        first, other = groups.setdefault(where.stem, (where, group))
         if other != group:
             found.append(f"{where}: Group is {group!r}, and {first} has {other!r}")
     return found

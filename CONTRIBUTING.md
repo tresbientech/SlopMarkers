@@ -26,7 +26,11 @@ people measures at most 1 hit per 10,000 words for the family.
 
 For the `Group`, pick the group in the [README](README.md#the-groups) with the
 fix that fits the tell. Then copy the `Group phrasing` line from a list of that
-group in the same folder.
+group in the same folder. When the folder has no list of that group yet, write
+the fix of the group in the language of the folder.
+
+For a tell that fits none of the groups, add a group: its id in `GROUPS` of
+`scripts/lint.py`, and its row in the table of the README.
 
 ## Add a language
 

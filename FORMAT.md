@@ -88,5 +88,5 @@ The SPDX id is one of the licenses that a GPL-3.0-or-later work can include:
 
 `scripts/lint.py` checks the header, the credit lines and the entries. It also
 compares the lists: one `Group phrasing` per group and language, and one
-`Group` per family. A reader
-tests the `Match` and `Clean` lines with its own matcher.
+`Group` per family. A reader tests the `Match` and `Clean` lines with its own
+matcher.
