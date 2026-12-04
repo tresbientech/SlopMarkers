@@ -1,6 +1,8 @@
 ! Family: dramatic-reveal
 ! Description: Une annonce qui retarde le fait, comme « Il s'avère que ».
 ! Phrasing: Commence par le fait, pas par la revelation.
+! Group: staged-emphasis
+! Group phrasing: Coupe la mise en scène. Garde le fait.
 ! Block: true
 ! Match: Il s'avère que le cache est vide.
 ! Match: Voici le truc : le cache est vide.

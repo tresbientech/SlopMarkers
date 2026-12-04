@@ -1,6 +1,8 @@
 ! Family: one-line-closer
 ! Description: A short line at the end with the point of the text again, such as "In short, it works".
 ! Phrasing: Cut the closer. End on the last fact.
+! Group: staged-emphasis
+! Group phrasing: Cut the staging. Keep the point.
 ! Block: true
 ! Match: In short, it works.
 ! Match: That distinction matters.

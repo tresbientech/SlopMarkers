@@ -8,7 +8,8 @@ import re
 import sys
 
 MARKERS = pathlib.Path(__file__).resolve().parent.parent / "markers"
-KEYS = ("Family", "Description", "Phrasing", "Block", "Match", "Clean")
+KEYS = ("Family", "Description", "Phrasing", "Group", "Group phrasing", "Block", "Match", "Clean")
+GROUPS = ("stock-words", "inflated-claims", "vague-claims", "false-contrast", "staged-emphasis", "tail-comment", "chat-residue", "surface-marks")
 # The licenses that a GPL-3.0-or-later work can include.
 SPDX_IDS = ("Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC0-1.0", "GPL-3.0-or-later", "ISC", "MIT")
 
@@ -53,6 +54,8 @@ def problems(path, folder):
                 found.append(f"{where}: {key} is empty")
             elif key == "Family" and value != path.stem:
                 found.append(f"{where}: Family is {value!r}, and the file is {path.name}")
+            elif key == "Group" and value not in GROUPS:
+                found.append(f"{where}: Group must be one of {', '.join(GROUPS)}")
             elif key == "Block" and value not in ("true", "false"):
                 found.append(f"{where}: Block must be true or false")
         elif line and not line.startswith("!"):

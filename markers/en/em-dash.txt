@@ -1,6 +1,8 @@
 ! Family: em-dash
 ! Description: The em dash, which models write far more often than people do in plain text.
 ! Phrasing: Comma, colon, parentheses, or a period.
+! Group: surface-marks
+! Group phrasing: Use plain punctuation.
 ! Block: false
 ! Match: Fast — and cheap.
 ! Match: Fast -- and cheap.

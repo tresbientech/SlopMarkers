@@ -1,6 +1,8 @@
 ! Family: dramatic-reveal
 ! Description: A setup that announces a point before making it, such as "Here's the thing".
 ! Phrasing: Open with the fact, not a reveal.
+! Group: staged-emphasis
+! Group phrasing: Cut the staging. Keep the point.
 ! Block: true
 ! Match: Here's the thing about caches.
 ! Match: The hard part is the cache.

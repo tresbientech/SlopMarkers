@@ -1,6 +1,8 @@
 ! Family: trailing-ing-analysis
 ! Description: A clause in -ing at the end of a sentence that comments on it, such as "highlighting its importance".
 ! Phrasing: Cut the trailing clause. It adds no fact.
+! Group: tail-comment
+! Group phrasing: End the sentence at the fact.
 ! Block: true
 ! Match: The cache was added, highlighting its importance.
 ! Clean: Highlighting the line shows the error.

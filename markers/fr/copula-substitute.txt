@@ -1,6 +1,8 @@
 ! Family: copula-substitute
 ! Description: Un verbe long comme « fait office de » ou « s'impose comme » à la place de est ou a.
 ! Phrasing: Utilise est ou a.
+! Group: inflated-claims
+! Group phrasing: Énonce le fait et sa mesure.
 ! Block: true
 ! Match: La classe fait office de base.
 ! Clean: La classe est la base.

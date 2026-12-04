@@ -1,6 +1,8 @@
 ! Family: vague-quantifier
 ! Description: How much something is worth, such as "does little", in place of what it changes.
 ! Phrasing: State the consequence, not how much it is worth.
+! Group: vague-claims
+! Group phrasing: Name the source, the relation or the number.
 ! Block: true
 ! Match: The cache does little.
 ! Clean: The cache costs 3 ms.

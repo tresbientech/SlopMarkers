@@ -9,6 +9,8 @@ import lint  # noqa: E402
 HEADER = """! Family: x
 ! Description: A tell.
 ! Phrasing: Fix it.
+! Group: vague-claims
+! Group phrasing: Name it.
 ! Match: a
 ! Clean: b
 """
@@ -31,7 +33,7 @@ class LintTest(unittest.TestCase):
         self.assertEqual(self.lint("! Block: true\nfoo\n/(?i)\\bbar\\b/\n@@foo bar\n"), [])
 
     def test_a_missing_key_fails(self):
-        for key in ("Family", "Description", "Phrasing", "Match", "Clean"):
+        for key in ("Family", "Description", "Phrasing", "Group", "Group phrasing", "Match", "Clean"):
             with self.subTest(key=key):
                 header = "".join(line + "\n" for line in HEADER.splitlines() if not line.startswith(f"! {key}:"))
                 self.assertIn(f"en/x.txt: {key} must appear", self.lint("foo\n", header=header)[-1])
@@ -50,6 +52,9 @@ class LintTest(unittest.TestCase):
         self.assertEqual(len(self.lint("! Block: yes\nfoo\n")), 1)
         self.assertEqual(len(self.lint("foo\n", header=HEADER.replace("Fix it.", ""))), 1)
 
+    def test_an_unknown_group_fails(self):
+        self.assertIn("en/x.txt line 4: Group must be one of", self.lint("foo\n", header=HEADER.replace("vague-claims", "stock-word"))[0])
+
     def test_a_lang_line_fails(self):
         self.assertEqual(len(self.lint("! Lang: en\nfoo\n")), 1)
 
@@ -67,10 +72,10 @@ class LintTest(unittest.TestCase):
     def test_source_line_without_a_field_fails(self):
         problems = self.lint("foo\n! Source: acme, MIT\nbar\n", "acme")
         self.assertEqual(len(problems), 1)
-        self.assertIn("en/x.txt line 7", problems[0])
+        self.assertIn("en/x.txt line 9", problems[0])
 
     def test_the_own_credit_is_no_source(self):
-        self.assertIn("en/x.txt line 6", self.lint("! Source: slopmarkers\nfoo\n")[0])
+        self.assertIn("en/x.txt line 8", self.lint("! Source: slopmarkers\nfoo\n")[0])
 
     def test_a_license_outside_gpl_3_fails(self):
         self.assertIn("GPL-2.0-only", self.lint("! Source: acme, GPL-2.0-only, https://example.org/a.yml\nbar\n", "acme")[0])
@@ -85,12 +90,12 @@ class LintTest(unittest.TestCase):
         self.assertIn("LICENSES/acme.txt", self.lint(IMPORT + "bar\n")[0])
 
     def test_empty_section_fails(self):
-        self.assertIn("en/x.txt line 7", self.lint("foo\n" + IMPORT, "acme")[0])
+        self.assertIn("en/x.txt line 9", self.lint("foo\n" + IMPORT, "acme")[0])
 
     def test_misspelled_source_line_fails(self):
         for line in ("!Source: acme", "! Source acme", "! source: acme", "! SOURCE : acme"):
             with self.subTest(line=line):
-                self.assertIn("en/x.txt line 7", self.lint(f"foo\n{line}\nbar\n")[0])
+                self.assertIn("en/x.txt line 9", self.lint(f"foo\n{line}\nbar\n")[0])
 
     def test_source_name_with_a_path_fails(self):
         self.assertEqual(len(self.lint("! Source: ../acme, MIT, https://example.org/a.yml\nbar\n", "../acme")), 1)

@@ -1,6 +1,8 @@
 ! Family: vague-attribution
 ! Description: A claim credited to unnamed experts, observers or reports.
 ! Phrasing: Name the source, or drop the claim.
+! Group: vague-claims
+! Group phrasing: Name the source, the relation or the number.
 ! Block: true
 ! Match: Experts say the format is stable.
 ! Match: The tool is widely regarded as the standard.

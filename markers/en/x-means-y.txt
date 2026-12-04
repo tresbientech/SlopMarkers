@@ -1,6 +1,8 @@
 ! Family: x-means-y
 ! Description: "Means" between a cause and its effect, in place of the link itself: so, because, which causes.
 ! Phrasing: Write an imperative, is, or the link itself: so, because, which causes.
+! Group: vague-claims
+! Group phrasing: Name the source, the relation or the number.
 ! Block: false
 ! Match: A miss means a reload.
 ! Clean: Send it by means of a pipe.

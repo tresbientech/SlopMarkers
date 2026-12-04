@@ -1,6 +1,8 @@
 ! Family: marketing
 ! Description: Des mots promotionnels comme « de classe mondiale » ou « clé en main ».
 ! Phrasing: Dis ce que fait le produit, avec un chiffre.
+! Group: inflated-claims
+! Group phrasing: Énonce le fait et sa mesure.
 ! Block: false
 ! Match: Une plateforme de classe mondiale, clé en main.
 ! Clean: Une plateforme qui s'installe en une commande.

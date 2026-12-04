@@ -1,6 +1,8 @@
 ! Family: marketing
 ! Description: Promotional words such as world-class, frictionless and empower.
 ! Phrasing: Say what the product does, with a number.
+! Group: inflated-claims
+! Group phrasing: State the fact and its size.
 ! Block: false
 ! Match: A frictionless, world-class setup that empowers teams.
 ! Clean: A setup that installs in one command.

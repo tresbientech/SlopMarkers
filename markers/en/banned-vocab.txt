@@ -1,6 +1,8 @@
 ! Family: banned-vocab
 ! Description: Words that models write far more often than people do, such as delve, robust and seamless.
 ! Phrasing: Name the concrete thing instead.
+! Group: stock-words
+! Group phrasing: Name the concrete thing.
 ! Block: false
 ! Match: A robust cache.
 ! Clean: A stable cache.
