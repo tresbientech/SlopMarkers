@@ -1,100 +1,63 @@
 # SlopMarkers
 
-Lists of phrases from AI slop, one per family and language.
-The lists use the syntax of adblock lists (`!` headers, plain entries, `/regex/`
-lines and `@@` exceptions), so any tool can reuse them.
-[skinsuit](https://github.com/tresbientech/skinsuit) uses them to flag slop in
-its hook and its checker.
+The SlopMarkers lists are sets of rules that flag the writing biais of LLM-generated text. 
+I want to consolidate this list for everyone to reuse.
 
-## Layout
+Anyone can report a tell or send a fix. They use the syntax of
+the filter lists of ad blockers, I thought it was a fitting format. 
+The [SkinSuit](https://github.com/tresbientech/skinsuit) skill uses the lists in its hook and
+its checker.
 
-- `markers/<lang>/<family>.txt`: one family in one language. The folder name is
-  the ISO 639-1 code of the language, such as `en` or `fr`.
-- `markers/LICENSES/<source>.txt`: the license text of each imported source.
-- `scripts/lint.py`: checks the syntax of the lists, with the standard library
-  of Python only.
+A tool reads the lists from a release. Each release is an archive with the
+folder `markers/`, one file per family and language, and its version is a date
+such as `2026.12.03`:
 
-## The format
-
-A list is a UTF-8 text file with one family. It starts with header lines, then
-has one entry per line:
-
-```
-! Family: banned-vocab
-! Phrasing: Name the concrete thing instead.
-! Block: false
-! Match: A robust cache.
-! Clean: A stable cache.
-robust
-seamless*
-/(?i)\bdelve\b/
-@@robust statistics
-! Source: acme, MIT, https://example.org/acme/vocab.yml
-synergy
+```sh
+gh release download --repo tresbientech/SlopMarkers --pattern 'slopmarkers-*.tar.gz'
 ```
 
-- The keys of a family are `Family`, `Phrasing`, `Block`, `Match` and `Clean`.
-  `Family` is the file name without `.txt`. `Family` and `Phrasing` appear
-  once, and `Match` and `Clean` appear one or more times.
-- `Phrasing` is the fix that a writer reads on a hit.
-- A `Match` line has a text that the family must hit, and a `Clean` line has a
-  text that it must pass.
-- `Block` is `true` or `false`, and `false` is the default. Set `true` only
-  when a corpus of text written by people measures at most 1 hit per 10,000
-  words for the family. A tool may stop a text on a hit of such a family.
-- A release adds five lines after the keys of the family: `Homepage`,
-  `License`, `Issues`, `Version` and `Last modified`. The lists in this repo
-  have none of them.
-- A list has no `! Lang:` line, because its folder is its language. A tool that
-  loads a list from another place sets its language itself.
-- A line that starts with `!` after the first entry is a comment, and so is a
-  `!` line with another key. Blank lines are skipped.
-- The entries above the first `! Source:` line are written for SlopMarkers. A
-  line `! Source: name, SPDX id, https URL of the rule file` credits the
-  entries after it to another project, up to the next `! Source:` line. The id
-  is `BSD-3-Clause` or `MIT`, and the license text of the project is in
-  `markers/LICENSES/name.txt`.
-- A line between two slashes, such as `/(?i)\bfoo\b/`, is a Python regular
-  expression. It gets no flag.
-- A reader normalizes the text and the entries before it matches: NFKC, `’` to
-  `'` and `ß` to `ss`. Write a `/regex/` line against the normalized text, with
-  `'`.
-- Any other line is a plain entry. Case does not matter, and a blank matches
-  any run of white space, line breaks included. The edges of an entry follow
-  its first and last characters. A letter of a script with spaces gets a word
-  edge. A character of Chinese, Japanese, Thai, Lao, Khmer or Myanmar matches
-  inside a word.
-- A `*` in a plain entry stands for letters and combining marks. A leading `*`
-  matches from the start of the word.
-- An entry hits at every start that it matches, so that two entries that
-  overlap both hit.
-- A line that starts with `@@` is an exception. The rest of the line is a
-  plain entry or a `/regex/`. A hit is dropped when one match of an exception
-  contains it. With `@@deep dive into the heap`, the entry `deep dive` stays
-  silent in that phrase and still hits in `a deep dive into the code`.
-  Exceptions apply to every loaded list, whatever its language and its action,
-  so a list of a user can silence an entry of these lists. A list of only `@@`
-  lines still needs the full header.
+Each list has the description of its tell, a fix for the writer, and example
+sentences that it must and must not match. [FORMAT.md](FORMAT.md) has the
+syntax of a list and how to match its entries.
 
-`scripts/lint.py` checks the header, the credit lines and the entries. A reader
-of the lists tests the `Match` and `Clean` lines with its own matcher: skinsuit
-runs them at each release that it takes.
+## The lists
 
-## Use the lists
+| Family | The tell | Lists |
+|---|---|---|
+| `banned-vocab` | Words that models write far more often than people do, such as delve, robust and seamless. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/banned-vocab.txt), [fr](https://github.com/tresbientech/SlopMarkers/blob/main/markers/fr/banned-vocab.txt) |
+| `chat-leftover` | A remark to the person in the chat, such as "Great question" or "I hope this helps", left in the text. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/chat-leftover.txt) |
+| `cleft-emphasis` | A sentence split to stage its point: "Speed is what users want" in place of "Users want speed". | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/cleft-emphasis.txt) |
+| `copula-substitute` | A long verb such as "serves as" or "stands as" in place of is or has. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/copula-substitute.txt), [fr](https://github.com/tresbientech/SlopMarkers/blob/main/markers/fr/copula-substitute.txt) |
+| `corrective-hedge` | Advice on how to read the evidence, such as "does not by itself prove", in place of what the evidence shows. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/corrective-hedge.txt) |
+| `dramatic-reveal` | A setup that announces a point before making it, such as "Here's the thing". | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/dramatic-reveal.txt), [fr](https://github.com/tresbientech/SlopMarkers/blob/main/markers/fr/dramatic-reveal.txt) |
+| `em-dash` | The em dash, which models write far more often than people do in plain text. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/em-dash.txt), [fr](https://github.com/tresbientech/SlopMarkers/blob/main/markers/fr/em-dash.txt) |
+| `inflated-significance` | A claim that something shaped, marked or underscored a larger story, with no fact behind it. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/inflated-significance.txt) |
+| `marketing` | Promotional words such as world-class, frictionless and empower. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/marketing.txt), [fr](https://github.com/tresbientech/SlopMarkers/blob/main/markers/fr/marketing.txt) |
+| `negative-parallelism` | A contrast frame such as "not just X but Y", which denies a claim that nobody made. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/negative-parallelism.txt), [fr](https://github.com/tresbientech/SlopMarkers/blob/main/markers/fr/negative-parallelism.txt) |
+| `one-line-closer` | A short line at the end with the point of the text again, such as "In short, it works". | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/one-line-closer.txt) |
+| `straw-argument` | An objection or an option that nobody raised, set up to be dismissed, such as "To be clear" or "I'm not saying". | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/straw-argument.txt) |
+| `trailing-ing-analysis` | A clause in -ing at the end of a sentence that comments on it, such as "highlighting its importance". | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/trailing-ing-analysis.txt) |
+| `trailing-participle` | The French form of `trailing-ing-analysis`: a present participle at the end of a sentence that comments on it, such as "soulignant son importance". | [fr](https://github.com/tresbientech/SlopMarkers/blob/main/markers/fr/trailing-participle.txt) |
+| `vague-attribution` | A claim credited to unnamed experts, observers or reports. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/vague-attribution.txt) |
+| `vague-connection` | A relation left vague, such as "associated with", in place of the verb of the relation. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/vague-connection.txt) |
+| `vague-quantifier` | How much something is worth, such as "does little", in place of what it changes. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/vague-quantifier.txt) |
+| `x-means-y` | "Means" between a cause and its effect, in place of the link itself: so, because, which causes. | [en](https://github.com/tresbientech/SlopMarkers/blob/main/markers/en/x-means-y.txt), [fr](https://github.com/tresbientech/SlopMarkers/blob/main/markers/fr/x-means-y.txt) |
 
-Each release has an archive, `slopmarkers-<version>.tar.gz`, with the folder
-`markers/`. The versions are dates: `2026.12.03`, then `2026.12.03.1` for a
-second release on the same day.
+Report a problem with a list through the [issue forms](https://github.com/tresbientech/SlopMarkers/issues/new/choose).
 
-## Contribute
+---
 
-Report a false positive or a missing marker with the issue forms. The
-[guide for contributors](CONTRIBUTING.md) has the steps for a pull request.
+Report a tell that no list matches, or a list that matches text that reads
+fine, with the [issue forms](https://github.com/tresbientech/SlopMarkers/issues/new/choose).
+A missing tell needs two sentences or more, from different texts.
 
-## License
+If your project has its own list of tells, I'd rather merge it here than have
+two. I credit your entries with a `! Source:` line, with the name of your
+project and its license. The license must be one that GPL-3.0 can include:
+MIT, BSD, ISC, Apache-2.0, CC0 or GPL-3.0-or-later. The steps for that, and
+for any other change, are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-GPL-3.0-or-later. You can redistribute the lists and modify them under the
-terms of the GNU General Public License as published by the Free Software
-Foundation, either version 3 of the License, or (at your option) any later
-version. See `LICENSE`. An imported entry has the license of its source, in
+The lists are under GPL-3.0-or-later: you can redistribute and modify them
+under the GNU General Public License, version 3 or any later version. See
+`LICENSE`. An imported entry has the license of its source, in
 `markers/LICENSES/`.

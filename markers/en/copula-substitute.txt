@@ -1,4 +1,5 @@
 ! Family: copula-substitute
+! Description: A long verb such as "serves as" or "stands as" in place of is or has.
 ! Phrasing: Use is or has.
 ! Block: true
 ! Match: The class serves as a base.

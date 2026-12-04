@@ -1,6 +1,6 @@
-name: Missing marker
-description: Text that marks machine prose, and that no list matches.
-labels: [missing marker]
+name: Missing tell
+description: A tell of LLM text that no list matches.
+labels: [missing tell]
 body:
   - type: input
     id: language
@@ -13,7 +13,7 @@ body:
     id: text
     attributes:
       label: Examples
-      description: Two or more sentences that have the marker, from different texts.
+      description: Two or more sentences that have the tell, from different texts.
     validations:
       required: true
   - type: input

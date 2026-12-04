@@ -1,4 +1,5 @@
 ! Family: chat-leftover
+! Description: A remark to the person in the chat, such as "Great question" or "I hope this helps", left in the text.
 ! Phrasing: Cut the remark to the user. Keep the content.
 ! Block: true
 ! Match: You're absolutely right, the test fails.

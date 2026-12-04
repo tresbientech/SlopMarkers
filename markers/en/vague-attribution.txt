@@ -1,4 +1,5 @@
 ! Family: vague-attribution
+! Description: A claim credited to unnamed experts, observers or reports.
 ! Phrasing: Name the source, or drop the claim.
 ! Block: true
 ! Match: Experts say the format is stable.

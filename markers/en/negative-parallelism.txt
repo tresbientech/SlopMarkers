@@ -1,4 +1,5 @@
 ! Family: negative-parallelism
+! Description: A contrast frame such as "not just X but Y", which denies a claim that nobody made.
 ! Phrasing: State the claim. Drop the contrast frame.
 ! Block: true
 ! Match: It is not just a cache but a store.

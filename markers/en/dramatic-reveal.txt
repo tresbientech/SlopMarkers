@@ -1,4 +1,5 @@
 ! Family: dramatic-reveal
+! Description: A setup that announces a point before making it, such as "Here's the thing".
 ! Phrasing: Open with the fact, not a reveal.
 ! Block: true
 ! Match: Here's the thing about caches.

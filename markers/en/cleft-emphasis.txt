@@ -1,4 +1,5 @@
 ! Family: cleft-emphasis
+! Description: A sentence split to stage its point: "Speed is what users want" in place of "Users want speed".
 ! Phrasing: Subject first. Say who does what.
 ! Block: true
 ! Match: Speed is what users want.

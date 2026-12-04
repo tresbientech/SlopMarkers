@@ -1,4 +1,5 @@
 ! Family: inflated-significance
+! Description: A claim that something shaped, marked or underscored a larger story, with no fact behind it.
 ! Phrasing: Keep the fact. Name what changed, or drop the claim.
 ! Block: true
 ! Match: The release has shaped discussions about packaging.

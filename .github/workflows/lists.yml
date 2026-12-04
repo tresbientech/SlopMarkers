@@ -51,7 +51,7 @@ jobs:
           cp -R markers "$tree/"
           cp LICENSE "$tree/markers/LICENSES/slopmarkers.txt"
           for list in markers/[a-z][a-z]/*.txt; do
-            awk -v head="$head" '!done && !/^! (Family|Phrasing|Block|Match|Clean):/ {print head; done = 1} {print}' "$list" > "$tree/$list"
+            awk -v head="$head" '!done && !/^! (Family|Description|Phrasing|Block|Match|Clean):/ {print head; done = 1} {print}' "$list" > "$tree/$list"
           done
           archive="$RUNNER_TEMP/slopmarkers-$GITHUB_REF_NAME.tar.gz"
           tar -czf "$archive" -C "$tree" markers

@@ -1,4 +1,5 @@
 ! Family: banned-vocab
+! Description: Des mots que les modèles écrivent bien plus souvent que les gens, comme primordial ou robuste.
 ! Phrasing: Nomme la chose concrete.
 ! Block: false
 ! Match: Un cache robuste.

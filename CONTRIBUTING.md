@@ -1,42 +1,47 @@
 # Contribute to SlopMarkers
 
-## Change a list
-
-1. Edit the list in `markers/<lang>/<family>.txt`.
-2. When an edit changes what the family hits, add a `! Match:` or a `! Clean:`
-   line with a sentence that shows it.
-3. Run the checks:
-
-   ```sh
-   python3 scripts/lint.py
-   python3 -m unittest discover -s tests
-   ```
-
-4. Send the pull request to `main`.
-
-The section [The format](README.md#the-format) of the README has the rules for
+A pull request goes to `main`. I review every change by hand, so keep one
+change of a list per pull request. [FORMAT.md](FORMAT.md) has the rules for
 each line.
 
-## Add a family
+Run the checks before you push:
 
-Copy the header of a list in the same folder, then set `Family`, `Phrasing`,
-`Match` and `Clean`. Keep `! Block: false` until a corpus of text written by
-people measures at most 1 hit per 10,000 words for the family.
+```sh
+python3 scripts/lint.py
+python3 -m unittest discover -s tests
+```
+
+## Change a list
+
+Edit `markers/<lang>/<family>.txt`. When the edit changes what the family hits,
+add a `! Match:` or a `! Clean:` line with a sentence that shows it. A new
+entry for a false positive is usually an `@@` exception, not a removal.
+
+## Add a tell
+
+Copy the header of a list in the same folder. Then write the five keys of
+the family: `Family`, `Description`, `Phrasing`, `Match` and `Clean`. Keep
+`! Block: false` until a corpus of text written by people measures at most 1
+hit per 10,000 words for the family.
 
 ## Add a language
 
 Write one list per family in `markers/<lang>/`, with the ISO 639-1 code of the
-language as the folder name. Write the `! Phrasing:` line in the language.
+language as the folder name. Write the `Description` and `Phrasing` lines in
+that language. A language can start with a few families.
 
-## Import entries from another project
+## Bring your list
 
-Put the imported entries after your own, and open them with a line
-`! Source: name, SPDX id, https URL of the rule file`. The SPDX id is `MIT` or
-`BSD-3-Clause`. Add the license text of the project as
-`markers/LICENSES/name.txt`.
+Put your entries after the entries written for SlopMarkers, and open them with
+a line `! Source: name, SPDX id, https URL of the rule file`. Add the license
+text of your project as `markers/LICENSES/name.txt`. The license must be one
+that GPL-3.0 can include: `MIT`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`,
+`Apache-2.0`, `CC0-1.0` or `GPL-3.0-or-later`.
+
+An entry that another list already has stays in one place only, so remove the
+duplicates from your part.
 
 ## Release
 
-A maintainer pushes a date tag, such as `2026.12.03`. The workflow `Lists`
-runs the checks, adds the release lines to the header of each list and
-publishes the archive.
+I push a date tag, such as `2026.12.03`. The workflow `Lists` runs the checks,
+adds the release lines to the header of each list and publishes the archive.

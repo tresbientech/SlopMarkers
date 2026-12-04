@@ -8,8 +8,9 @@ import re
 import sys
 
 MARKERS = pathlib.Path(__file__).resolve().parent.parent / "markers"
-KEYS = ("Family", "Phrasing", "Block", "Match", "Clean")
-SPDX_IDS = ("BSD-3-Clause", "MIT")
+KEYS = ("Family", "Description", "Phrasing", "Block", "Match", "Clean")
+# The licenses that a GPL-3.0-or-later work can include.
+SPDX_IDS = ("Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC0-1.0", "GPL-3.0-or-later", "ISC", "MIT")
 
 
 def source_problems(line, where, folder):

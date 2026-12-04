@@ -1,4 +1,5 @@
 ! Family: trailing-participle
+! Description: Un participe présent en fin de phrase qui commente le fait, comme « soulignant son importance ».
 ! Phrasing: Coupe la proposition finale. Elle n'ajoute aucun fait.
 ! Block: true
 ! Match: Le cache a été ajouté, soulignant son importance.

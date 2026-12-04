@@ -1,4 +1,5 @@
 ! Family: x-means-y
+! Description: « Signifie » entre une cause et son effet, à la place du lien lui-même : donc, parce que, ce qui entraîne.
 ! Phrasing: Ecris un imperatif, est, ou le lien lui-meme : donc, parce que, ce qui entraine.
 ! Block: true
 ! Match: Un échec signifie un rechargement.

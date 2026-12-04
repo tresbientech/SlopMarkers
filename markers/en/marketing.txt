@@ -1,4 +1,5 @@
 ! Family: marketing
+! Description: Promotional words such as world-class, frictionless and empower.
 ! Phrasing: Say what the product does, with a number.
 ! Block: false
 ! Match: A frictionless, world-class setup that empowers teams.

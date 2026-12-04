@@ -1,4 +1,5 @@
 ! Family: trailing-ing-analysis
+! Description: A clause in -ing at the end of a sentence that comments on it, such as "highlighting its importance".
 ! Phrasing: Cut the trailing clause. It adds no fact.
 ! Block: true
 ! Match: The cache was added, highlighting its importance.

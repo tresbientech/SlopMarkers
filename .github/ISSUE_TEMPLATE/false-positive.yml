@@ -1,5 +1,5 @@
 name: False positive
-description: A marker matches text that reads fine.
+description: A list matches text that reads fine.
 labels: [false positive]
 body:
   - type: input
