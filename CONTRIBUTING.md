@@ -19,16 +19,24 @@ entry for a false positive is usually an `@@` exception, not a removal.
 
 ## Add a tell
 
-Copy the header of a list in the same folder. Then write the five keys of
-the family: `Family`, `Description`, `Phrasing`, `Match` and `Clean`. Keep
-`! Block: false` until a corpus of text written by people measures at most 1
-hit per 10,000 words for the family.
+Copy the header of a list in the same folder. Then write the seven keys of
+the family: `Family`, `Description`, `Phrasing`, `Group`, `Group phrasing`,
+`Match` and `Clean`. Keep `! Block: false` until a corpus of text written by
+people measures at most 1 hit per 10,000 words for the family.
+
+For the `Group`, pick the group in the [README](README.md#the-groups) with the
+fix that fits the tell. Then copy the `Group phrasing` line from a list of that
+group in the same folder.
 
 ## Add a language
 
 Write one list per family in `markers/<lang>/`, with the ISO 639-1 code of the
 language as the folder name. Write the `Description` and `Phrasing` lines in
 that language. A language can start with a few families.
+
+A list has the `Group` of its family in the other languages. Write the
+`Group phrasing` of a group once in the new language, and copy that line to
+every list of the group.
 
 ## Bring your list
 

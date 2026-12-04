@@ -8,6 +8,8 @@ as `en` or `fr`. A list starts with header lines, then has one entry per line:
 ! Family: banned-vocab
 ! Description: Words that models write far more often than people do.
 ! Phrasing: Name the concrete thing instead.
+! Group: stock-words
+! Group phrasing: Name the concrete thing.
 ! Block: false
 ! Match: A robust cache.
 ! Clean: A stable cache.
@@ -21,12 +23,18 @@ synergy
 
 ## The header
 
-- The keys of a family are `Family`, `Description`, `Phrasing`, `Block`,
-  `Match` and `Clean`. `Family`, `Description` and `Phrasing` appear once.
+- The keys of a family are `Family`, `Description`, `Phrasing`, `Group`,
+  `Group phrasing`, `Block`, `Match` and `Clean`. The first five appear once.
   `Match` and `Clean` appear one or more times.
 - `Family` is the file name without `.txt`.
 - `Description` defines the tell, in the language of the list.
 - `Phrasing` is the fix for the writer, in the language of the list.
+- `Group` is the id of the group of the family. The [README](README.md#the-groups)
+  has the table of the eight groups. A family has the same group in every
+  language.
+- `Group phrasing` is the fix of the group, in the language of the list. All
+  the lists of a group in one folder have the same line. A tool can print it
+  once for the hits of several families.
 - A `Match` line has a text that the family must hit, and a `Clean` line has a
   text that it must pass.
 - `Block` is `true` or `false`, and `false` is the default. `true` marks a
@@ -78,5 +86,7 @@ The SPDX id is one of the licenses that a GPL-3.0-or-later work can include:
 
 ## Checks
 
-`scripts/lint.py` checks the header, the credit lines and the entries. A reader
+`scripts/lint.py` checks the header, the credit lines and the entries. It also
+compares the lists: one `Group phrasing` per group and language, and one
+`Group` per family. A reader
 tests the `Match` and `Clean` lines with its own matcher.
